@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -30,8 +30,8 @@ public static class KitsunePatches
             {
                 string why = e.GetBaseException().Message;
                 Failed.Add($"{type.Name}: {why}");
-                // Log.Error, not Log.Exception: that one opens the console over the player's game.
-                Log.Error($"[{assembly.GetName().Name}] Patch {type.Name} didn't apply, so its feature is off: {why}");
+                // KLog.Error, not KLog.Exception: that one opens the console over the player's game.
+                KLog.Error($"[{assembly.GetName().Name}] Patch {type.Name} didn't apply, so its feature is off: {why}");
             }
         }
     }

@@ -99,7 +99,7 @@ public static class KitsunePractice
         FieldInfo enabled = null;
         try
         {
-            enabled = HarmonyLib.AccessTools.TypeByName("Shugyo_Attributes")?.GetField("Enabled", BindingFlags.Public | BindingFlags.Static);
+            enabled = TypeLookup.ByName("Shugyo_Attributes")?.GetField("Enabled", BindingFlags.Public | BindingFlags.Static);
         }
         catch (Exception e)
         {

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net48</TargetFramework>
@@ -57,6 +57,7 @@
   <!-- Applies the patches one class at a time; every add-on with a DLL compiles it in. -->
   <ItemGroup>
     <Compile Include="..\Shared\KitsunePatches.cs" Link="KitsunePatches.cs" />
+    <Compile Include="..\Shared\KLog.cs" Link="KLog.cs" />
   </ItemGroup>
 
   <Target Name="CopyToModFolder" AfterTargets="Build">
