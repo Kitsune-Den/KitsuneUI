@@ -23,7 +23,7 @@ The theme is XML and images only. It changes how the game looks, never how it pl
 
 ## What it covers
 
-- **HUD:** health, stamina, food and water bars with an injury hatch, buff pop-outs lined up with the bars, compass, location box, quest and recipe trackers, party bars, enemy health bar.
+- **HUD:** health, stamina, food and water bars with an injury hatch, buff pop-outs lined up with the bars, compass, location box, quest and recipe trackers, party bars, enemy health bar (it shows when the game shows it: turn on Entity Health Bars in the game's Sandbox Options, or use the Settings add-on's switch).
 - **Toolbelt:** a glass tray that grows to fit one or two bars, or one bar of up to 20 slots.
 - **Inventory:** backpack, loot, vehicle and drone storage, with rounded slots that glow fox-fire when selected and gold on hover.
 - **Crafting:** recipe list, recipe and item details, crafting queue, the creative menu, every workstation (workbench, forge, campfire, chemistry station, cement mixer, dew collector).
@@ -110,7 +110,7 @@ Adds a **KitsuneUI** button to the Esc menu, under Options. It opens a settings 
 | Setting | Off means |
 |---|---|
 | Toolbelt slot numbers and SHIFT tag | No key numbers on the toolbelt |
-| Enemy health bar always shown | The game's default: the bar only shows in god mode |
+| Enemy health bar always shown | On by default. Off is the game's default: the bar only shows in god mode, or when the game's Entity Health Bars sandbox option is on |
 | Trader options | **List** is the game's dialog list. **100%**, **125%** or **150%** shows the options as picture tiles (needs `KitsuneUI_JobPreview`) at that size, centred under the trader; bigger tiles grow upward, clear of the toolbelt |
 | Show the whole backpack | The bag scrolls as usual. On, the bag gets more columns of smaller slots so every slot fits without scrolling. It fits the slots your bag really has, and a button in the backpack header switches it on and off with the inventory open |
 | Backpack width | Normal. **Wide** or **Extra wide** makes the bag window wider: bigger slots with the whole backpack showing, more slots per row when it scrolls. The inventory's other columns move out to make room |

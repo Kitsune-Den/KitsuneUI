@@ -481,10 +481,11 @@
 
 	<!-- ================================================================ -->
 	<!-- HUD: enemy health bar                                            -->
-	<!-- Vanilla shows it in god mode only (visibility never / godmode /  -->
-	<!-- always). KitsuneUI shows it always: Ada's call, 2026-10-13.      -->
+	<!-- Restyled only. When it shows is the game's call (god mode, or    -->
+	<!-- the Sandbox Option "Entity Health Bars"), like vanilla. Until    -->
+	<!-- 1.17.2 this forced visibility="always"; KitsuneUI_Settings still -->
+	<!-- has a switch for that.                                           -->
 	<!-- ================================================================ -->
-	<set xpath="/windows/window[@name='windowTargetBar']/@visibility">always</set>
 	<setattribute xpath="/windows/window[@name='windowTargetBar']/rect[@visible='{isnotboss}']/sprite[@name='border' or @name='BarContent']" name="sprite">ku_hudbar_xl</setattribute>
 	<set xpath="/windows/window[@name='windowTargetBar']/rect[@visible='{isnotboss}']/sprite[@name='border']/@type">simple</set>
 	<set xpath="/windows/window[@name='windowTargetBar']/rect[@visible='{isnotboss}']/sprite[@name='border']/@color">[kuHudTrack]</set>
