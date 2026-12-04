@@ -68,4 +68,22 @@ static class TypeLookup
         }
         return null;
     }
+
+    // AccessTools.Method logs the same way when the method is not there, so on
+    // V3.5 a probe for a method that a type may or may not have throws instead
+    // of returning null. This is the same search, the type and then its base
+    // types, public or not, without the logging.
+    public static System.Reflection.MethodInfo Method(System.Type type, string name, System.Type[] parameters)
+    {
+        const System.Reflection.BindingFlags all =
+            System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic |
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.DeclaredOnly;
+        for (System.Type t = type; t != null; t = t.BaseType)
+        {
+            System.Reflection.MethodInfo m = t.GetMethod(name, all, null, parameters, null);
+            if (m != null) return m;
+        }
+        return null;
+    }
 }
