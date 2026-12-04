@@ -54,7 +54,9 @@ public static class KitsuneSlotLockSave
         }
         for (XUiController p = controls.Parent; p != null; p = p.Parent)
         {
-            MethodInfo save = AccessTools.Method(p.GetType(), "UpdateLockedSlots", new[] { typeof(XUiC_ContainerStandardControls) });
+            // Not AccessTools.Method: most parents don't have it (a workstation's none do),
+            // and on V3.5 Harmony's log of that miss throws (see TypeLookup).
+            MethodInfo save = TypeLookup.Method(p.GetType(), "UpdateLockedSlots", new[] { typeof(XUiC_ContainerStandardControls) });
             if (save != null)
             {
                 XUiController window = p;
