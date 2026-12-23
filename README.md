@@ -200,7 +200,7 @@ A second look for KitsuneUI. The same screens, in charcoal indigo glass with hot
 
 - **HUD:** the map sits bottom left with thin health, stamina, food and water lines beside it, and your weapon and ammo sit top right. Buffs and crafting show as small dark cards with a ring round the icon.
 - **Menus:** the main menu and the loading screen get a magenta column down the left, and Play Game, the options and the in-game windows follow the same colours.
-- **Loading pictures:** six dusk scenes (a motel, a highway, a town, a forest, snow and a blood moon) replace the other loading pictures, `KitsuneUI_Loading`'s included. [Kitsune Lights Out](https://github.com/Kitsune-Den/KitsuneLightsOut) keeps its own pictures, and so does a Kitsune Loads picture pack.
+- **Loading pictures:** six dusk scenes (a motel, a highway, a town, a forest, snow and a blood moon) replace the other loading pictures, `KitsuneUI_Loading`'s included. [Kitsune Lights Out](https://github.com/Kitsune-Den/KitsuneLightsOut) keeps its own pictures, and a Kitsune Loads picture pack can still show its own.
 - **Long tips:** a popup tip too long for one line wraps and grows upward, where the game lets it run off both sides of the screen.
 
 It is XML and images only (EAC on) and it needs `KitsuneUI`. The map, the crafting card and moving the HUD pieces come from `KitsuneUI_Settings`, so install that too for the whole look. With Settings, Sundown starts you with the minimap on and turning with you, no numbers on the bars and a HUD that fades when idle. Those are starting values only: anything you have already set stays, and every one can be changed in the Settings window.
