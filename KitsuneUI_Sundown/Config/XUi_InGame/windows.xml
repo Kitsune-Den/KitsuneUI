@@ -153,16 +153,23 @@
 	<set xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']/@font_size">26</set>
 	<setattribute xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']" name="upper_case">true</setattribute>
 	<set xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']/@actions_default_format">[ff69aa]###[-]</set>
-	<setattribute xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']" name="width">1200</setattribute>
-	<setattribute xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']" name="overflow">resizeheight</setattribute>
+	<!-- A long prompt wraps at 1200. resizefreely with overflow_width, not resizeheight  -->
+	<!-- with a width: see the popup tips below, the same redraw moved this label down a -->
+	<!-- little with every new prompt.                                                  -->
+	<setattribute xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']" name="overflow">resizefreely</setattribute>
+	<setattribute xpath="/windows/window[@name='interactionPrompt']//label[@name='lblText']" name="overflow_width">1200</setattribute>
 
 	<!-- ================================================================ -->
 	<!-- Popup tips ("Your backpack is full", mods' warnings): vanilla    -->
 	<!-- never wraps them, so a long one runs off both sides. Here they   -->
 	<!-- wrap at 1100 and grow upward from the bottom.                    -->
+	<!-- The label keeps the game's own overflow (resizefreely) and wraps -->
+	<!-- through overflow_width. Never resizeheight with a width here:    -->
+	<!-- the game then sets the label's height back to the window's on    -->
+	<!-- every redraw, and with the pivot at the bottom each redraw       -->
+	<!-- pushes the line further up the screen until it is gone.          -->
 	<!-- ================================================================ -->
-	<set xpath="/windows/window[@name='toolTipPopups']/label[@name='lblText']/@overflow">resizeheight</set>
-	<setattribute xpath="/windows/window[@name='toolTipPopups']/label[@name='lblText']" name="width">1100</setattribute>
+	<setattribute xpath="/windows/window[@name='toolTipPopups']/label[@name='lblText']" name="overflow_width">1100</setattribute>
 	<set xpath="/windows/window[@name='toolTipPopups']/label[@name='lblText']/@font_size">26</set>
 
 	<!-- ================================================================ -->
