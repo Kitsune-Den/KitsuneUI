@@ -14,9 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-MODS = ["KitsuneUI", "KitsuneUI_Toolbelt20", "KitsuneUI_JobPreview", "KitsuneUI_Settings", "KitsuneUI_Loading", "KitsuneUI_Practice", "KitsuneUI_ServerPolicy"]
+MODS = ["KitsuneUI", "KitsuneUI_Toolbelt20", "KitsuneUI_JobPreview", "KitsuneUI_Settings", "KitsuneUI_Loading", "KitsuneUI_Practice", "KitsuneUI_ServerPolicy", "KitsuneUI_Sundown"]
 # In the repo but not out yet: no release zip unless asked for, and not in the README.
-UNRELEASED = ["KitsuneUI_Sundown"]
+UNRELEASED = []
 
 # Must be in the zip, or the mod is broken.
 REQUIRED = {
