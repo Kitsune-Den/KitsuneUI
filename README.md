@@ -50,6 +50,7 @@ The theme is XML and images only. It changes how the game looks, never how it pl
 | `KitsuneUI_Loading` (optional) | Six Kitsunebi night paintings for the loading screen | Works with EAC on |
 | `KitsuneUI_Practice` (optional) | For Kitsune Shugyō: a Practice tab with every practice meter, and practice bars on the skills screen | Small DLL, needs EAC off, needs `KitsuneUI`; does nothing without Kitsune Shugyō |
 | `KitsuneUI_ServerPolicy` (optional) | For server admins: turn off creature dots, coordinates and nameplates on your server, and set a starting look for new players | One XML file on the server; the server and players need `KitsuneUI_Settings` 1.23 or newer |
+| `KitsuneUI_Sundown` (optional) | A second look: a late-night skin and a sparse HUD in charcoal indigo glass with hot pink and lavender, the map bottom left with thin vitals beside it, weapon and ammo top right, a magenta column on the main menu and loading screen, and six dusk loading pictures | Works with EAC on, needs `KitsuneUI`; the map needs `KitsuneUI_Settings`. On a server, install it on the server and every player's game |
 
 ### Languages
 
@@ -193,6 +194,23 @@ To check your file, join the server and look at your own game's log: `KitsuneUI_
 
 This keeps a game fair for players who play along. It isn't anti-cheat: `KitsuneUI_Settings` runs on each player's game with EAC off, so someone who changes their own mods can get around it.
 
+## KitsuneUI_Sundown
+
+A second look for KitsuneUI. The same screens, in charcoal indigo glass with hot pink and lavender, and a HUD cut down to what you need while you play:
+
+- **HUD:** the map sits bottom left with thin health, stamina, food and water lines beside it, and your weapon and ammo sit top right. Buffs and crafting show as small dark cards with a ring round the icon.
+- **Menus:** the main menu and the loading screen get a magenta column down the left, and Play Game, the options and the in-game windows follow the same colours.
+- **Loading pictures:** six dusk scenes (a motel, a highway, a town, a forest, snow and a blood moon) replace the other loading pictures, `KitsuneUI_Loading`'s included. [Kitsune Lights Out](https://github.com/Kitsune-Den/KitsuneLightsOut) keeps its own pictures, and so does a Kitsune Loads picture pack.
+- **Long tips:** a popup tip too long for one line wraps and grows upward, where the game lets it run off both sides of the screen.
+
+It is XML and images only (EAC on) and it needs `KitsuneUI`. The map, the crafting card and moving the HUD pieces come from `KitsuneUI_Settings`, so install that too for the whole look. With Settings, Sundown starts you with the minimap on and turning with you, no numbers on the bars and a HUD that fades when idle. Those are starting values only: anything you have already set stays, and every one can be changed in the Settings window.
+
+On a server, install it on the **server and every player's game**, like the theme itself.
+
+It was made on game V3.4. Its patches also apply on V3.3 and V3.5.
+
+To go back to the Kitsunebi look, delete the `KitsuneUI_Sundown` folder.
+
 ## KitsuneUI_Toolbelt20
 
 Two toolbelt bars of 10 slots. Number keys use the bottom bar, shift + number uses the top bar (marked with a SHIFT tag, and its slot numbers are gold). Or one bar of 11 to 20 slots, see [Changing the size](#changing-the-size).
@@ -299,6 +317,8 @@ writes `dist/<Folder>-<Version>.zip` for each mod, with the mod folder at the zi
 ### Loading pictures
 
 `tools/gen_loading_art.py` regenerates the KitsuneUI_Loading paintings (Gemini image generation, 21:9). It reads the API key from `GEMINI_API_KEY`, keeps the raw PNGs in `build/` and writes the game's JPEGs into `KitsuneUI_Loading/Textures/`.
+
+`tools/gen_sundown_loading.py` does the same for KitsuneUI_Sundown's six dusk pictures, on a local ComfyUI with the Qwen-Image model, and `tools/gen_sundown.py` writes Sundown's sprites and its recolour blocks.
 
 ### Design
 
