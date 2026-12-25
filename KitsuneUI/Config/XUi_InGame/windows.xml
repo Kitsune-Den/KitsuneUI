@@ -313,6 +313,16 @@
 	<prepend xpath="/windows/window[@name='CharacterFrameWindow']">
 		<sprite depth="-1" name="kuBody" sprite="ku_panel_body" type="sliced" color="[white]" pos="0,-40" width="340" height="745" />
 	</prepend>
+	<!-- Packwisely adds a tab to the Character window and moves the tabs after it  -->
+	<!-- right, so on the second stats tab the walk / run toggle sits at x 287-317, -->
+	<!-- under the wardrobe button (x 297-340). Packwisely loads after KitsuneUI,   -->
+	<!-- so its positions win: the wardrobe button steps aside on that one tab,     -->
+	<!-- and it is on every other tab as before.                                   -->
+	<conditional>
+		<if cond="mod_loaded('Packwisely')">
+			<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='tabs']/rect[@name='tabsHeader']//rect[@name='btnCosmetics']" name="visible">{# selected_tab != 'stats2' }</setattribute>
+		</if>
+	</conditional>
 	<prepend xpath="/windows/window[@name='ActiveBuffsWindow']">
 		<sprite depth="-1" name="kuBody" sprite="ku_panel_body" type="sliced" color="[white]" pos="0,-40" width="320" height="732" />
 	</prepend>

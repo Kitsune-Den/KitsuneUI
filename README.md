@@ -62,6 +62,8 @@ Windows that other mods resize are restyled in place. They keep their vanilla na
 
 Other mods that rebuild the same windows from scratch (full UI overhauls) will clash with it. Use one UI theme at a time.
 
+With **Packwisely** installed, the wardrobe button on the Character window steps aside on the second stats tab. Packwisely's extra tab moves the walk / run toggle to where that button is, and through glass both would show at once. The wardrobe button is on every other tab as before.
+
 ### Removing it
 
 Delete the folders. The theme stores nothing in your save (the Settings add-on keeps one small file, `%APPDATA%\7DaysToDie\KitsuneUI\settings.txt`). For the toolbelt add-on, see [Removing it](#removing-it-1) below.
