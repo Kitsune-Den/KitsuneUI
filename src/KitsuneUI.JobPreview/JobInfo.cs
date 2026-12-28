@@ -89,7 +89,8 @@ public sealed class JobInfo
             }
         }
 
-        // No building (buried supplies): the dig site's biome and the painted buried-supplies picture.
+        // No building: the site's biome, and for buried supplies the painted picture. A quest whose
+        // building isn't chosen until it's accepted has none here either, and gets no picture.
         if (prefab == null && !atPoi)
         {
             if (quest.GetPositionData(out Vector3 site, Quest.PositionDataTypes.TreasurePoint)
@@ -98,7 +99,7 @@ public sealed class JobInfo
                 center = site;
                 hasPosition = true;
             }
-            if (info.Image.Length == 0)
+            if (info.Image.Length == 0 && IsDig(quest))
             {
                 info.Image = BuriedPicture();
             }
@@ -213,7 +214,24 @@ public sealed class JobInfo
         return value.Length == 0 || value.Contains("{") || value == "poi" || value == "treasure" ? "" : value;
     }
 
-    // The painted picture shipped for jobs that have no building to show (buried supplies).
+    // Buried supplies: a job with a chest to dig up, whether or not its spot is picked yet.
+    static bool IsDig(Quest quest)
+    {
+        if (quest.GetPositionData(out _, Quest.PositionDataTypes.TreasurePoint))
+        {
+            return true;
+        }
+        foreach (BaseObjective objective in quest.Objectives)
+        {
+            if (objective is ObjectiveTreasureChest)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // The painted picture shipped for buried supplies, which have no building to show.
     static string buriedPicture;
 
     static string BuriedPicture()
