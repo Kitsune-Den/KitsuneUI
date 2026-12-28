@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using HarmonyLib;
 using UnityEngine;
 
 /// <summary>
@@ -20,6 +21,9 @@ public class XUiC_KitsuneQuestObjective : XUiController
     float fill;
     NavObject target;
 
+    /// <summary>True while this line shows its arrow.</summary>
+    public bool ShowsArrow => pointer;
+
     public override void Init()
     {
         base.Init();
@@ -40,6 +44,10 @@ public class XUiC_KitsuneQuestObjective : XUiController
             if (bar != wasBar || pointer != wasPointer || !Mathf.Approximately(fill, wasFill))
             {
                 RefreshBindings();
+                if (pointer != wasPointer)
+                {
+                    entry?.RefreshBindings();   // the line's text makes room for the arrow, or takes it back
+                }
             }
         }
         if (pointer && target != null && arrow?.UiTransform != null)
@@ -80,7 +88,9 @@ public class XUiC_KitsuneQuestObjective : XUiController
         bool current = objective.Phase == 0 || objective.Phase == quest.CurrentPhase;
         if (objective.ObjectiveValueType == BaseObjective.ObjectiveValueTypes.Distance)
         {
-            target = objective.NavObject;
+            // The game keeps the marker of a "go to" step on the quest, not on the step.
+            // "Stay within" is a distance too, but not a place to go.
+            target = objective.NavObject ?? (objective is ObjectiveStayWithin ? null : quest.NavObject);
             pointer = current && target != null;
             return;
         }
@@ -111,5 +121,21 @@ public class XUiC_KitsuneQuestObjective : XUiController
                 return true;
         }
         return base.GetBindingValueInternal(ref _value, _bindingName);
+    }
+}
+
+/// <summary>
+/// A tracker line's text ends at the right edge, where the arrow sits. While the arrow
+/// shows, the text gives up that column, as the game does for its own tick icon.
+/// </summary>
+[HarmonyPatch(typeof(XUiC_QuestTrackerObjectiveEntry), nameof(XUiC_QuestTrackerObjectiveEntry.GetBindingValueInternal))]
+public static class KitsuneQuestArrowRoom
+{
+    static void Postfix(XUiC_QuestTrackerObjectiveEntry __instance, ref string __0, string __1)
+    {
+        if (__1 == "objectivetextwidth" && __instance.GetChildByType<XUiC_KitsuneQuestObjective>()?.ShowsArrow == true)
+        {
+            __0 = "276";
+        }
     }
 }
