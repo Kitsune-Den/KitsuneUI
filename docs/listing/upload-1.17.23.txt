@@ -22,7 +22,7 @@ To update the page
                 6. Paste the description again. The page text is description-color.bbcode
                    with the three Nexus-only changes it already has (size and colour headings,
                    every list line closed, the Twitch link and Discord banner at the end). It
-                   now lists Sundown and says "Seven small extras".
+                   now lists Sundown, says "Seven small extras" and has a Sundown section.
                 7. Put post-1.17.23.bbcode on the Posts tab.
 
 New file
@@ -58,9 +58,11 @@ AI disclosure   Sundown's six loading pictures are AI generated (Qwen-Image, run
                   The six loading pictures in KitsuneUI Sundown are AI generated (Qwen Image).
                   Its sprites are drawn by a script.
 
-Pictures        There is no Sundown screenshot in docs/screenshots yet. The page needs a few
-                for the gallery: the HUD in the world, the main menu, the loading screen, the
-                backpack with the crafting list, and Play Game.
+Pictures        Sundown screenshots are docs/screenshots/sundown-*.webp (19, taken
+                2027-01-02 on game V3.5 with the v1.17.23 zips and no other mod). The
+                minimap's quest label is blurred. Lead with sundown-02-hud-dusk,
+                sundown-06-loading-blood-moon and sundown-01-main-menu. There is no map
+                window or trader job list among them.
 
 7daystodiemods  description-7dtm.bbcode lists Sundown too and has no link to Nexus. The
                 editor saves a draft by itself. Push Live is yours.
